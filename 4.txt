@@ -1,0 +1,13 @@
+WITH OrderDetailsAverageQuantity AS (
+	SELECT
+		order_id,  
+		AVG(quantity) as avg_quantity
+	FROM (SELECT * FROM order_details WHERE quantity > 10) od
+    GROUP BY 
+		order_id
+)
+
+SELECT
+	order_id, avg_quantity
+FROM
+	OrderDetailsAverageQuantity

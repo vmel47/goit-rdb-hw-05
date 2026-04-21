@@ -1,0 +1,24 @@
+DROP FUNCTION IF EXISTS CalculateDivision;
+
+DELIMITER //
+
+CREATE FUNCTION CalculateDivision(param_1 FLOAT, param_2 FLOAT)
+RETURNS FLOAT
+DETERMINISTIC
+NO SQL
+BEGIN
+    DECLARE result FLOAT;
+    IF param_2 = 0 THEN
+        RETURN NULL;
+    END IF;
+    SET result = param_1 / param_2;
+    RETURN result;
+END //
+
+DELIMITER ;
+
+SELECT
+	quantity,
+	CalculateDivision(quantity, 2) as half_quantity 
+FROM 
+	order_details
